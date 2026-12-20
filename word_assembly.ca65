@@ -1,0 +1,46 @@
+
+; ======================================================+
+;							|
+; Title: Word Assembly					|
+;							|
+; Purpose: Combine the four least significant bits of	|
+; memory locations 0040 and 0041 into a word and store	|
+; them in memory location 0042. Place the four least	|
+; significant bits of memory location 0040 into the	|
+; four most significant bit positions of memory locati-	|
+; on 0042; place the four least significant bits of me-	|
+; mory location 0041 into the four least significant	|
+; bit positions of memory location 0042.		|
+;							|
+; Sample Problem:					|
+;		(0040) = 6a				|
+;		(0041) = b3				|
+;							|
+;	Result:	(0042) = a3				|
+;							|
+; ======================================================+
+
+.segment "ZP"
+.res $40,$00 ; Memory address $0000 to $003f set to $00
+INPUT:  .byte $6a,$b3
+OTPUT:	.byte $00
+
+.segment "CODE"
+START:	lda INPUT+1
+	and #%00001111
+	sta OTPUT
+	lda INPUT+0
+	and #%00001111
+	asl
+	asl
+	asl
+	asl
+	ora OTPUT
+	sta OTPUT
+END:	jmp END
+
+
+.segment "VECTORS"
+.word	$0000
+.word	START ; CPU checks here to start the ROM addr
+.word	$0000

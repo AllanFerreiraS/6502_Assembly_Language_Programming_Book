@@ -1,0 +1,33 @@
+
+; ======================================================+
+;							|
+; Title: Mask Off Least Significant Four Bits		|
+;							|
+; Purpose: Place the four most significant bits of the	|
+; contents of memory location 0040 into memory location	|
+; 0041. Clear the four least significant bits of	|
+; memory location 0041.					|
+;							|
+; Sample Problem:					|
+;		(0040) = c4				|
+;							|
+;	Result:	(0041) = c0				|
+;							|
+; ======================================================+
+
+.segment "ZP"
+.res $40,$00 ; Memory address $0000 to $003f set to $00
+INPUT:  .byte $c4
+OTPUT:	.byte $00
+
+.segment "CODE"
+START:	lda INPUT
+	and #%11110000
+	sta OTPUT
+END:	jmp END
+
+
+.segment "VECTORS"
+.word	$0000
+.word	START ; CPU checks here to start the ROM addr
+.word	$0000

@@ -1,0 +1,33 @@
+
+; ======================================================+
+;							|
+; Title: Two's Complement				|
+;							|
+; Purpose: Place the two's complement of the contents	|
+; of memory location 0040 in memory location 0041.	|
+; The two's complement is the one's complement plus one	|
+;							|
+; Sample Problem:					|
+;		(0040) = 3e				|
+;							|
+;	Result:	(0041) = c2				|
+;							|
+; ======================================================+
+
+.segment "ZP"
+.res $40,$00 ; Memory address $0000 to $003f set to $00
+INPUT:  .byte $3e
+OTPUT:	.byte $00
+
+.segment "CODE"
+START:	lda INPUT
+	eor #%11111111
+	tax
+	inx
+	stx OTPUT
+END:	jmp END
+
+.segment "VECTORS"
+.word	$0000
+.word	START ; CPU checks here to start the ROM addr
+.word	$0000

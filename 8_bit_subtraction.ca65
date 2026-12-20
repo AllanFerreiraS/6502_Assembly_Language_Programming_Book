@@ -1,0 +1,33 @@
+
+; ======================================================+
+;							|
+; Title: 8-Bit Subtraction				|
+;							|
+; Purpose: Subtract the contents of memory location	|
+; 0041 from the contents of memory location 0040.	|
+; Place the result into memory location 0042.		|
+;							|
+; Sample Problem:					|
+;		(0040) = 77				|
+;		(0041) = 39				|
+;							|
+;	Result:	(0042) = 3e				|
+;							|
+; ======================================================+
+
+.segment "ZP"
+.res $40,$00 ; Memory address $0000 to $003f set to $00
+INPUT:  .byte $77,$39
+OTPUT:	.byte $00
+
+.segment "CODE"
+START:	sec
+	lda INPUT+0
+	sbc INPUT+1
+	sta OTPUT
+END:	jmp END
+
+.segment "VECTORS"
+.word	$0000
+.word	START ; CPU checks here to start the ROM addr
+.word	$0000

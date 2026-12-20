@@ -1,0 +1,24 @@
+
+; ======================================================+
+;							|
+; Title: Set a Memory Location to All Ones		|
+;							|
+; Purpose: Memory location 0040 is set to all ones	|
+; ($FF).						|
+;							|
+; ======================================================+
+
+.segment "ZP"
+.res $40,$00 ; Memory address $0000 to $003f set to $00
+OTPUT:  .byte $00
+
+.segment "CODE"
+START:	lda #$ff
+	sta OTPUT
+END:	jmp END
+
+
+.segment "VECTORS"
+.word	$0000
+.word	START ; CPU checks here to start the ROM addr
+.word	$0000

@@ -1,0 +1,34 @@
+
+; ======================================================+
+;							|
+; Title: 16-Bit Data Transfer				|
+;							|
+; Purpose: Move the contents of memory location 0040	|
+; to memory location 0042 and the contents of memory	|
+; location 0041 to memory location 0043.		|
+;							|
+; Sample Problem:					|
+;		(0040) = 3e				|
+;		(0041) = b7				|
+;							|
+;	Result:	(0042) = 3e				|
+;		(0043) = b7				|
+;							|
+; ======================================================+
+
+.segment "ZP"
+.res $40,$00 ; Memory address $0000 to $003f set to $00
+INPUT:  .byte $3e,$bf
+OTPUT:	.byte $00,$00
+
+.segment "CODE"
+START:	lda INPUT+0
+	sta OTPUT+0
+	lda INPUT+1
+	sta OTPUT+1
+END:	jmp END
+
+.segment "VECTORS"
+.word	$0000
+.word	START ; CPU checks here to start the ROM addr
+.word	$0000

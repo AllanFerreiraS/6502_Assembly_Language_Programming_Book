@@ -1,0 +1,44 @@
+
+; ======================================================+
+;							|
+; Title: Find Smaller of Two Numbers			|
+;							|
+; Purpose: Place the smaller of the contents of memory	|
+; locations 0040 and 0041 in memory location 0042.	|
+; Assume that memory locations 0040 and 0041 contains	|
+; unsigned binary numbers				|
+;							|
+; Sample Problem:					|
+; a.		(0040) = 3f				|
+;		(0041) = 2b				|
+;							|
+;	Result:	(0042) = ab				|
+;							|
+; b.		(0040) = 75				|
+;		(0041) = a8				|
+;							|
+;	Result: (0042) = 75				|
+;							|
+; ======================================================+
+
+; INP1 means INPUT 1
+
+.segment "ZP"
+.res $40,$00 ; Memory address $0000 to $003f set to $00
+INPUT:  .byte $75,$a8
+OTPUT:	.byte $00
+
+.segment "CODE"
+START:	lda INPUT+0
+	cmp INPUT+1
+	bpl INP1	; Branch if INPUT+0 is bigger than INPUT+1
+	sta OTPUT
+	jmp END
+INP1:	lda INPUT+1
+	sta OTPUT
+END:	jmp END
+
+.segment "VECTORS"
+.word	$0000
+.word	START ; CPU checks here to start the ROM addr
+.word	$0000

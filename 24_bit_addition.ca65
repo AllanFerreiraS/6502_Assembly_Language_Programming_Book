@@ -1,0 +1,55 @@
+
+; ======================================================+
+;							|
+; Title: 24-Bit Addition				|
+;							|
+; Purpose: Add the 24-bit number in memory locations	|
+; 0040, 0041 and 0042 to the 24-bit number in memory	|
+; locations 0043, 0044 and 0045. The most significant	|
+; eight bits are in memory locations 0042 and 0045, the	|
+; least significant eight bits in memory location 0040	|
+; and 0043. Store the result in memory locations 0046,	|
+; 0047 and 0048 with the most significant bits in 0048	|
+; and the least significant bits in 0046.		|
+;							|
+; Sample Problem:					|
+;		(0040) = 2a				|
+;		(0041) = 67				|
+;		(0042) = 35				|
+;		(0043) = f8				|
+;		(0044) = a4				|
+;		(0045) = 51				|
+;							|
+;	Result:	(0046) = 22				|
+;		(0047) = 0c				|
+;		(0048) = 87				|
+;							|
+;	That is, 35672a					|
+;		+51a4f8					|
+;		 ------					|
+;		 870c22					|
+;							|
+; ======================================================+
+
+.segment "ZP"
+.res $40,$00 ; Memory address $0000 to $003f set to $00
+INPUT:  .byte $2a,$67,$35,$f8,$a4,$51
+OTPUT:	.byte $00,$00,$00
+
+.segment "CODE"
+START:	clc
+	lda INPUT+0
+	adc INPUT+3
+	sta OTPUT+0
+	lda INPUT+1
+	adc INPUT+4
+	sta OTPUT+1
+	lda INPUT+2
+	adc INPUT+5
+	sta OTPUT+2
+END:	jmp END
+
+.segment "VECTORS"
+.word	$0000
+.word	START ; CPU checks here to start the ROM addr
+.word	$0000

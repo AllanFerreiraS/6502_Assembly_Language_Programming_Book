@@ -1,0 +1,33 @@
+
+; ======================================================+
+;							|
+; Title: Shift Left Two Bits				|
+;							|
+; Purpose: Shift the contents of memory location 0040	|
+; left two bits and place the result into memory	|
+; location 0041. Clear the two least significant bit	|
+; positions.						|
+;							|
+; Sample Problem:					|
+;		(0040) = 5d				|
+;							|
+;	Result:	(0041) = 74				|
+;							|
+; ======================================================+
+
+.segment "ZP"
+.res $40,$00 ; Memory address $0000 to $003f set to $00
+INPUT:  .byte $5d
+OTPUT:	.byte $00
+
+.segment "CODE"
+START:	lda INPUT
+	asl
+	asl
+	sta OTPUT
+END:	jmp END
+
+.segment "VECTORS"
+.word	$0000
+.word	START ; CPU checks here to start the ROM addr
+.word	$0000

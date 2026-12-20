@@ -1,0 +1,47 @@
+
+; ======================================================+
+;							|
+; Title: Sum of Squares					|
+;							|
+; Purpose: Calculate the square of the contents of me-	|
+; mory locations 0040 and 0041 and add them together.	|
+; Place the result in memory location 0042. Assume	|
+; that memory locations 0040 and 0041 both contain num-	|
+; bers between 0 and 7 inclusive: i.e. 0 <= (0040) <= 7	|
+; and 0 <= (0041) <= 7. Use the table of squares from	|
+; the example entitled Table of Squares (4-13).		|
+;							|
+; Sample Problem:					|
+;		(0040) = 03				|
+;		(0041) = 06				|
+;							|
+;	Result:	(0042) = 2d				|
+;							|
+;	That is, 3^2 + 6^2 = 9 + 36 = 45 = 2d		|
+;							|
+; ======================================================+
+
+; In my example, the Table of Squares will start at addr $0043
+; SQRTB means square table.
+
+.segment "ZP"
+.res $40,$00 ; Memory address $0000 to $003f set to $00
+INPUT:  .byte $03,$06
+OTPUT:	.byte $00
+SQRTB:	.byte $00,$01,$04,$09,$10,$19,$24,$31 ; Squares
+
+.segment "CODE"
+START:	ldx INPUT+0
+	lda SQRTB,X
+	sta OTPUT
+	ldx INPUT+1
+	lda SQRTB,X
+	clc
+	adc OTPUT
+	sta OTPUT
+END:	jmp END
+
+.segment "VECTORS"
+.word	$0000
+.word	START ; CPU checks here to start the ROM addr
+.word	$0000
